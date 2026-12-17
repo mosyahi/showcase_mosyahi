@@ -18,9 +18,11 @@ export function FloatingNav() {
     >
       <nav className="glass-panel flex w-full items-center justify-between rounded-2xl px-3 py-2 shadow-2xl shadow-black/25 sm:px-5">
         <a href="#top" className="group flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 font-display text-sm font-bold text-white shadow-md shadow-cyan-500/25 transition-transform duration-300 group-hover:scale-105">
-            M
-          </span>
+          <img
+            src="/logo.svg"
+            alt="Mosyahi Logo"
+            className="h-8 w-8 rounded-xl shadow-md shadow-cyan-500/20 transition-transform duration-300 group-hover:scale-105"
+          />
           <div className="flex flex-col leading-none">
             <span className="font-display text-sm font-bold tracking-tight">mosyahi</span>
             <span className="font-mono text-[10px] text-[var(--text-muted)]">.my.id</span>

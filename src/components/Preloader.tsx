@@ -26,9 +26,11 @@ export function Preloader() {
             transition={{ duration: 0.45, ease: "easeOut" }}
             className="flex items-center gap-3 font-mono text-sm tracking-[0.28em] uppercase text-cyan-300"
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 font-display text-lg font-bold text-white shadow-lg shadow-cyan-500/30">
-              M
-            </span>
+            <img
+              src="/logo.svg"
+              alt="Mosyahi Logo"
+              className="h-10 w-10 rounded-xl shadow-lg shadow-cyan-500/30"
+            />
             <span>mosyahi.my.id</span>
           </motion.div>
 
