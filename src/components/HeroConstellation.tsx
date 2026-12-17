@@ -108,10 +108,9 @@ export function HeroConstellation() {
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
               href="#apps"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_38px_-8px_rgba(56,189,248,0.6)]"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-7 py-3.5 text-sm font-bold text-indigo-950 shadow-[0_14px_38px_-6px_rgba(255,255,255,0.45)] transition hover:bg-indigo-50"
             >
-              <span className="pointer-events-none absolute inset-x-2 top-0.5 h-1/3 rounded-full bg-gradient-to-b from-white/40 to-transparent" />
-              <Sparkles className="relative z-10 h-4 w-4" />
+              <Sparkles className="relative z-10 h-4 w-4 text-indigo-600" />
               <span className="relative z-10">{copy.ctaExplore}</span>
               <ArrowDownRight className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </motion.a>
