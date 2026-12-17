@@ -37,7 +37,7 @@ function SpotlightCard({ app }: { app: AppProject }) {
       className={app.bentoSpan ?? ""}
     >
       <motion.article
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        style={{ rotateX, rotateY }}
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = e.clientX - rect.left;

@@ -152,7 +152,7 @@ export function HeroConstellation() {
           className="relative lg:col-span-6"
         >
           <motion.div
-            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+            style={{ rotateX, rotateY }}
             className="liquid-glass relative overflow-hidden rounded-[32px] p-5 sm:p-6"
           >
             {/* iOS Top Window Status Strip */}
