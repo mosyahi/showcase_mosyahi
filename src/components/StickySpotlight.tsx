@@ -14,7 +14,7 @@ export function StickySpotlight() {
   const activeApp = APPS[activeIndex];
 
   return (
-    <section id="spotlight" className="relative scroll-mt-24 py-24 sm:py-32">
+    <section id="spotlight" className="relative z-10 scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold tracking-[0.22em] text-cyan-400">
@@ -75,7 +75,7 @@ export function StickySpotlight() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -14, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="glass-card overflow-hidden rounded-3xl p-5 sm:p-7 shadow-2xl"
+                className="liquid-glass overflow-hidden rounded-[32px] p-5 sm:p-7 shadow-2xl"
               >
                 {/* Browser / Window Chrome */}
                 <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-black/25 px-3.5 py-2">

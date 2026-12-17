@@ -10,7 +10,7 @@ export function EcosystemFooter() {
   const copy = UI_COPY[lang].footer;
 
   return (
-    <footer id="about" className="relative overflow-hidden border-t border-[var(--border-subtle)] py-20">
+    <footer id="about" className="relative z-10 overflow-hidden border-t border-[var(--border-subtle)] pt-20 pb-32">
       <div className="pointer-events-none absolute -bottom-24 left-1/2 h-72 w-[640px] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-500/15 via-violet-500/15 to-emerald-500/15 blur-[110px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
