@@ -20,13 +20,13 @@ export function FloatingNav() {
       />
 
       <motion.header
-        initial={{ y: -36, opacity: 0, scale: 0.94 }}
-        animate={{ y: 0, opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ y: -28, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-4 left-0 right-0 z-50 mx-auto flex max-w-4xl items-center justify-center px-4"
       >
         {/* Dynamic Island Liquid Glass Pill */}
-        <nav className="liquid-glass flex w-full items-center justify-between rounded-full px-3 py-2 sm:px-4">
+        <nav className="nav-liquid-glass flex w-full items-center justify-between rounded-full px-3 py-2 sm:px-4">
           <a href="#top" className="group flex items-center gap-2.5 pl-1">
             <img
               src="/logo.svg"
