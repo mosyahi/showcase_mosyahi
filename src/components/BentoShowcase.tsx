@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useGyroListener } from "@/lib/useGyroTilt";
 import { ArrowUpRight, Check, Copy, Maximize2 } from "lucide-react";
 import { APPS, UI_COPY, type AppProject, type CategoryId } from "@/lib/i18n";
 import { useApp } from "./AppProvider";
@@ -13,6 +14,17 @@ function SpotlightCard({ app }: { app: AppProject }) {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0, active: false });
   const [copied, setCopied] = useState(false);
 
+  // 3D Tilt on hover, click/tap, and phone gyroscope
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 250, damping: 22 });
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), { stiffness: 250, damping: 22 });
+
+  useGyroListener(({ x, y }) => {
+    mx.set(x * 0.45);
+    my.set(y * 0.45);
+  });
+
   const handleCopy = async (e: React.MouseEvent) => {
     e.stopPropagation();
     await navigator.clipboard.writeText(app.url);
@@ -21,19 +33,30 @@ function SpotlightCard({ app }: { app: AppProject }) {
   };
 
   return (
-    <div className={app.bentoSpan ?? ""}>
-      <article
-        onMouseMove={(e) => {
+    <div style={{ perspective: 1100 }} className={app.bentoSpan ?? ""}>
+      <motion.article
+        style={{ rotateX, rotateY }}
+        whileTap={{ scale: 0.98 }}
+        onPointerMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
           setMousePos({ x, y, active: true });
+          mx.set(x / rect.width - 0.5);
+          my.set(y / rect.height - 0.5);
         }}
-        onMouseLeave={() => {
+        onPointerDown={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          mx.set(((e.clientX - rect.left) / rect.width - 0.5) * 1.4);
+          my.set(((e.clientY - rect.top) / rect.height - 0.5) * 1.4);
+        }}
+        onPointerLeave={() => {
           setMousePos((p) => ({ ...p, active: false }));
+          mx.set(0);
+          my.set(0);
         }}
         onClick={() => setSelectedApp(app)}
-        className="group relative h-full cursor-pointer overflow-hidden rounded-[28px] glass-card p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/30"
+        className="group relative h-full cursor-pointer overflow-hidden rounded-[28px] glass-card p-5 transition-colors duration-300 hover:border-white/30"
       >
         {/* Liquid Glass Specular Glare Sweep */}
         <div
@@ -137,7 +160,7 @@ function SpotlightCard({ app }: { app: AppProject }) {
             </a>
           </div>
         </div>
-      </article>
+      </motion.article>
     </div>
   );
 }

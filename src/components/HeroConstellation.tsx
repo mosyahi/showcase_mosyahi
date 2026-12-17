@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useGyroListener } from "@/lib/useGyroTilt";
 import {
   ArrowDownRight,
   Command,
@@ -44,6 +45,17 @@ export function HeroConstellation() {
     }, 4800);
     return () => clearInterval(timer);
   }, [paused]);
+
+  // 3D Tilt on hover, click/tap, and phone gyroscope
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [10, -10]), { stiffness: 220, damping: 20 });
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-11, 11]), { stiffness: 220, damping: 20 });
+
+  useGyroListener(({ x, y }) => {
+    mx.set(x * 0.5);
+    my.set(y * 0.5);
+  });
 
   return (
     <section
@@ -132,10 +144,29 @@ export function HeroConstellation() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onMouseLeave={() => {
+            setPaused(false);
+            mx.set(0);
+            my.set(0);
+          }}
+          onPointerMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            mx.set((e.clientX - rect.left) / rect.width - 0.5);
+            my.set((e.clientY - rect.top) / rect.height - 0.5);
+          }}
+          onPointerDown={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            mx.set(((e.clientX - rect.left) / rect.width - 0.5) * 1.35);
+            my.set(((e.clientY - rect.top) / rect.height - 0.5) * 1.35);
+          }}
+          style={{ perspective: 1200 }}
           className="relative lg:col-span-6"
         >
-          <div className="liquid-glass relative overflow-hidden rounded-[32px] p-5 sm:p-6">
+          <motion.div
+            style={{ rotateX, rotateY }}
+            whileTap={{ scale: 0.985 }}
+            className="liquid-glass relative overflow-hidden rounded-[32px] p-5 sm:p-6"
+          >
             {/* iOS Top Window Status Strip */}
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -243,7 +274,7 @@ export function HeroConstellation() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

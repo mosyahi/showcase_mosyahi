@@ -137,14 +137,24 @@ export function SpatialGlassScene3D() {
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 
-    // Mouse & Scroll parallax state
+    // Mouse, Gyroscope & Scroll parallax state
     const targetMouse = { x: 0, y: 0 };
     const currentMouse = { x: 0, y: 0 };
     let scrollRatio = 0;
+    let baseBeta: number | null = null;
 
     const onMouseMove = (e: MouseEvent) => {
       targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
       targetMouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    };
+
+    const onDeviceOrientation = (e: DeviceOrientationEvent) => {
+      if (e.gamma === null && e.beta === null) return;
+      const gamma = e.gamma ?? 0;
+      const beta = e.beta ?? 0;
+      if (baseBeta === null) baseBeta = beta;
+      targetMouse.x = Math.max(-1, Math.min(1, gamma / 28));
+      targetMouse.y = Math.max(-1, Math.min(1, -(beta - baseBeta) / 28));
     };
 
     const onScroll = () => {
@@ -160,6 +170,7 @@ export function SpatialGlassScene3D() {
     };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("deviceorientation", onDeviceOrientation, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
 
@@ -206,6 +217,7 @@ export function SpatialGlassScene3D() {
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("deviceorientation", onDeviceOrientation);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       knotGeo.dispose();
