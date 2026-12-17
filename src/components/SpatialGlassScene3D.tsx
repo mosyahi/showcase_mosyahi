@@ -4,34 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useApp } from "./AppProvider";
 
-interface SphereSpec {
-  color: number;
-  emissive: number;
-  radius: number;
-  pos: [number, number, number];
-  speed: number;
-  amp: number;
-  phase: number;
-}
-
-const SPHERES: SphereSpec[] = [
-  // Lush green sphere (top-right, like reference)
-  { color: 0x4ade80, emissive: 0x16a34a, radius: 1.55, pos: [3.6, 1.85, -1.6], speed: 0.55, amp: 0.42, phase: 0 },
-  // Glossy coral-red sphere (overlapping top-right)
-  { color: 0xf43f5e, emissive: 0xbe123c, radius: 0.92, pos: [2.25, 2.45, 0.4], speed: 0.72, amp: 0.35, phase: 1.1 },
-  // Rose-pink centerpiece orb (behind glass cards)
-  { color: 0xfb7185, emissive: 0x9f1239, radius: 1.38, pos: [-0.8, 0.45, -1.2], speed: 0.48, amp: 0.48, phase: 2.2 },
-  // Soft mint accent orb
-  { color: 0x86efac, emissive: 0x059669, radius: 0.78, pos: [0.55, -0.75, -0.4], speed: 0.68, amp: 0.36, phase: 3.1 },
-  // Sky cyan pearl orb (right edge)
-  { color: 0x38bdf8, emissive: 0x0284c7, radius: 0.68, pos: [4.35, 0.35, 0.8], speed: 0.85, amp: 0.38, phase: 4.0 },
-  // Warm golden-amber orb (bottom-right)
-  { color: 0xfbbf24, emissive: 0xb45309, radius: 1.18, pos: [3.1, -2.55, -0.8], speed: 0.52, amp: 0.44, phase: 1.8 },
-  // Pearl lavender orb (left side)
-  { color: 0xc4b5fd, emissive: 0x6d28d9, radius: 1.32, pos: [-3.95, -0.85, -1.0], speed: 0.45, amp: 0.42, phase: 2.8 },
-  // Deep cobalt-violet orb (top-left)
-  { color: 0x818cf8, emissive: 0x3730a3, radius: 0.95, pos: [-3.2, 2.75, -1.5], speed: 0.62, amp: 0.34, phase: 0.6 },
-];
+const ORBIT_COLORS = [0x22d3ee, 0xa855f7, 0x10b981, 0xf59e0b, 0xf43f5e, 0x6366f1];
 
 export function SpatialGlassScene3D() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -56,61 +29,115 @@ export function SpatialGlassScene3D() {
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = theme === "dark" ? 1.18 : 1.05;
+    renderer.toneMappingExposure = theme === "dark" ? 1.25 : 1.05;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      46,
+      45,
       container.clientWidth / container.clientHeight,
       0.1,
       100
     );
-    camera.position.set(0, 0, 9.2);
+    camera.position.set(0, 0, 9.5);
 
-    // Bright studio 3-point lighting for candy-glossy 3D spheres
-    const ambient = new THREE.AmbientLight(0xffffff, theme === "dark" ? 0.95 : 1.25);
+    // Lighting — iOS studio iridescent rim lights
+    const ambient = new THREE.AmbientLight(0xffffff, theme === "dark" ? 0.65 : 1.1);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(5, 8, 7);
+    const keyLight = new THREE.PointLight(0x38bdf8, 18, 30);
+    keyLight.position.set(6, 5, 6);
     scene.add(keyLight);
 
-    const fillLight = new THREE.PointLight(0xa5b4fc, 14, 30);
-    fillLight.position.set(-6, -4, 6);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.PointLight(0x38bdf8, 12, 28);
-    rimLight.position.set(6, -5, 4);
+    const rimLight = new THREE.PointLight(0xc084fc, 16, 30);
+    rimLight.position.set(-6, -4, 5);
     scene.add(rimLight);
 
-    const group = new THREE.Group();
-    scene.add(group);
+    const accentLight = new THREE.PointLight(0x34d399, 12, 26);
+    accentLight.position.set(0, 6, -4);
+    scene.add(accentLight);
 
-    const meshes: { mesh: THREE.Mesh; spec: SphereSpec }[] = [];
-    const geometries: THREE.BufferGeometry[] = [];
-    const materials: THREE.Material[] = [];
+    // Master floating 3D sculpture group
+    const sculpture = new THREE.Group();
+    sculpture.position.set(2.3, 0.1, 0);
+    scene.add(sculpture);
 
-    SPHERES.forEach((spec) => {
-      const geo = new THREE.SphereGeometry(spec.radius, 48, 48);
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: spec.color,
-        emissive: spec.emissive,
-        emissiveIntensity: theme === "dark" ? 0.22 : 0.14,
-        metalness: 0.18,
-        roughness: 0.14,
+    // 1. Liquid Glass TorusKnot Core
+    const knotGeo = new THREE.TorusKnotGeometry(1.35, 0.36, 160, 28);
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: theme === "dark" ? 0xbae6fd : 0x38bdf8,
+      metalness: 0.15,
+      roughness: 0.08,
+      transmission: 0.72,
+      thickness: 1.4,
+      ior: 1.45,
+      clearcoat: 1,
+      clearcoatRoughness: 0.05,
+      iridescence: 1,
+      iridescenceIOR: 1.35,
+      transparent: true,
+      opacity: theme === "dark" ? 0.82 : 0.55,
+    });
+    const knotMesh = new THREE.Mesh(knotGeo, glassMat);
+    sculpture.add(knotMesh);
+
+    // 2. Outer Iridescent Wireframe Geodesic Shell
+    const shellGeo = new THREE.IcosahedronGeometry(2.55, 1);
+    const shellMat = new THREE.MeshBasicMaterial({
+      color: theme === "dark" ? 0x67e8f9 : 0x0284c7,
+      wireframe: true,
+      transparent: true,
+      opacity: theme === "dark" ? 0.14 : 0.12,
+    });
+    const shellMesh = new THREE.Mesh(shellGeo, shellMat);
+    sculpture.add(shellMesh);
+
+    // 3. 6 Orbiting App Glass Spheres
+    const orbitGroup = new THREE.Group();
+    sculpture.add(orbitGroup);
+    const satGeo = new THREE.SphereGeometry(0.18, 24, 24);
+    const satellites: { mesh: THREE.Mesh; angle: number; radius: number; yOff: number; speed: number }[] = [];
+
+    ORBIT_COLORS.forEach((hex, idx) => {
+      const satMat = new THREE.MeshPhysicalMaterial({
+        color: hex,
+        emissive: hex,
+        emissiveIntensity: theme === "dark" ? 0.45 : 0.25,
+        roughness: 0.15,
+        metalness: 0.2,
         clearcoat: 1,
-        clearcoatRoughness: 0.08,
-        reflectivity: 0.95,
       });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(...spec.pos);
-      group.add(mesh);
-      meshes.push({ mesh, spec });
-      geometries.push(geo);
-      materials.push(mat);
+      const mesh = new THREE.Mesh(satGeo, satMat);
+      orbitGroup.add(mesh);
+      satellites.push({
+        mesh,
+        angle: (idx / ORBIT_COLORS.length) * Math.PI * 2,
+        radius: 2.85 + (idx % 2) * 0.45,
+        yOff: (idx % 3 - 1) * 0.65,
+        speed: 0.32 + idx * 0.04,
+      });
     });
 
+    // 4. Shimmering 3D Spatial Particles
+    const particleCount = 260;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 24;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 16;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 12 - 2;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const pMat = new THREE.PointsMaterial({
+      color: theme === "dark" ? 0x93c5fd : 0x3b82f6,
+      size: 0.055,
+      transparent: true,
+      opacity: theme === "dark" ? 0.55 : 0.35,
+    });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    // Mouse & Scroll parallax state
     const targetMouse = { x: 0, y: 0 };
     const currentMouse = { x: 0, y: 0 };
     let scrollRatio = 0;
@@ -143,18 +170,34 @@ export function SpatialGlassScene3D() {
       animId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      currentMouse.x += (targetMouse.x - currentMouse.x) * 0.045;
-      currentMouse.y += (targetMouse.y - currentMouse.y) * 0.045;
+      currentMouse.x += (targetMouse.x - currentMouse.x) * 0.05;
+      currentMouse.y += (targetMouse.y - currentMouse.y) * 0.05;
 
-      group.rotation.y = currentMouse.x * 0.16 + scrollRatio * 0.45;
-      group.rotation.x = -currentMouse.y * 0.1;
+      // Responsive center shift on mobile vs desktop
+      const isMobile = window.innerWidth < 1024;
+      const baseX = isMobile ? 0 : 2.5 - scrollRatio * 2.4;
+      const baseY = isMobile ? 1.2 - scrollRatio * 1.4 : 0.1 - scrollRatio * 0.6;
 
-      meshes.forEach(({ mesh, spec }) => {
-        mesh.position.y =
-          spec.pos[1] + Math.sin(t * spec.speed + spec.phase) * spec.amp + scrollRatio * 1.1;
-        mesh.position.x =
-          spec.pos[0] + Math.cos(t * spec.speed * 0.7 + spec.phase) * (spec.amp * 0.6);
+      sculpture.position.x += (baseX + currentMouse.x * 0.6 - sculpture.position.x) * 0.06;
+      sculpture.position.y += (baseY + currentMouse.y * 0.45 - sculpture.position.y) * 0.06;
+
+      knotMesh.rotation.x = t * 0.22 + scrollRatio * 2.6 + currentMouse.y * 0.35;
+      knotMesh.rotation.y = t * 0.31 + scrollRatio * 3.2 + currentMouse.x * 0.45;
+
+      shellMesh.rotation.x = -t * 0.12 - scrollRatio * 1.4;
+      shellMesh.rotation.y = -t * 0.16;
+
+      satellites.forEach((s) => {
+        const a = s.angle + t * s.speed;
+        s.mesh.position.set(
+          Math.cos(a) * s.radius,
+          Math.sin(a * 1.4) * 0.55 + s.yOff,
+          Math.sin(a) * s.radius
+        );
       });
+
+      particles.rotation.y = t * 0.025 + currentMouse.x * 0.08;
+      particles.rotation.x = currentMouse.y * 0.05;
 
       renderer.render(scene, camera);
     };
@@ -165,8 +208,13 @@ export function SpatialGlassScene3D() {
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
-      geometries.forEach((g) => g.dispose());
-      materials.forEach((m) => m.dispose());
+      knotGeo.dispose();
+      glassMat.dispose();
+      shellGeo.dispose();
+      shellMat.dispose();
+      satGeo.dispose();
+      pGeo.dispose();
+      pMat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -178,7 +226,7 @@ export function SpatialGlassScene3D() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-95"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-85"
     />
   );
 }

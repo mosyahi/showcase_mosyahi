@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDownRight,
   Command,
@@ -44,12 +44,6 @@ export function HeroConstellation() {
     }, 4800);
     return () => clearInterval(timer);
   }, [paused]);
-
-  // 3D Spring Tilt for the Floating iOS Glass Widget
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [9, -9]), { stiffness: 220, damping: 22 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 220, damping: 22 });
 
   return (
     <section
@@ -108,9 +102,10 @@ export function HeroConstellation() {
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
               href="#apps"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-7 py-3.5 text-sm font-bold text-indigo-950 shadow-[0_14px_38px_-6px_rgba(255,255,255,0.45)] transition hover:bg-indigo-50"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_38px_-8px_rgba(56,189,248,0.6)]"
             >
-              <Sparkles className="relative z-10 h-4 w-4 text-indigo-600" />
+              <span className="pointer-events-none absolute inset-x-2 top-0.5 h-1/3 rounded-full bg-gradient-to-b from-white/40 to-transparent" />
+              <Sparkles className="relative z-10 h-4 w-4" />
               <span className="relative z-10">{copy.ctaExplore}</span>
               <ArrowDownRight className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </motion.a>
@@ -131,29 +126,16 @@ export function HeroConstellation() {
           </motion.div>
         </div>
 
-        {/* Right: 3D Floating iOS / visionOS Liquid Glass Widget Stack */}
+        {/* Right: Floating iOS / visionOS Frosted Glass Widget Stack */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => {
-            setPaused(false);
-            mx.set(0);
-            my.set(0);
-          }}
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            mx.set((e.clientX - rect.left) / rect.width - 0.5);
-            my.set((e.clientY - rect.top) / rect.height - 0.5);
-          }}
-          style={{ perspective: 1200 }}
+          onMouseLeave={() => setPaused(false)}
           className="relative lg:col-span-6"
         >
-          <motion.div
-            style={{ rotateX, rotateY }}
-            className="liquid-glass relative overflow-hidden rounded-[32px] p-5 sm:p-6"
-          >
+          <div className="liquid-glass relative overflow-hidden rounded-[32px] p-5 sm:p-6">
             {/* iOS Top Window Status Strip */}
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -261,7 +243,7 @@ export function HeroConstellation() {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

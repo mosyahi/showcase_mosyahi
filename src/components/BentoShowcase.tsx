@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Maximize2 } from "lucide-react";
 import { APPS, UI_COPY, type AppProject, type CategoryId } from "@/lib/i18n";
 import { useApp } from "./AppProvider";
@@ -13,12 +13,6 @@ function SpotlightCard({ app }: { app: AppProject }) {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0, active: false });
   const [copied, setCopied] = useState(false);
 
-  // Real 3D Spring Tilt per card
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 260, damping: 24 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 260, damping: 24 });
-
   const handleCopy = async (e: React.MouseEvent) => {
     e.stopPropagation();
     await navigator.clipboard.writeText(app.url);
@@ -27,32 +21,19 @@ function SpotlightCard({ app }: { app: AppProject }) {
   };
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      style={{ perspective: 1100 }}
-      className={app.bentoSpan ?? ""}
-    >
-      <motion.article
-        style={{ rotateX, rotateY }}
+    <div className={app.bentoSpan ?? ""}>
+      <article
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
           setMousePos({ x, y, active: true });
-          mx.set(x / rect.width - 0.5);
-          my.set(y / rect.height - 0.5);
         }}
         onMouseLeave={() => {
           setMousePos((p) => ({ ...p, active: false }));
-          mx.set(0);
-          my.set(0);
         }}
         onClick={() => setSelectedApp(app)}
-        className="group relative h-full cursor-pointer overflow-hidden rounded-[28px] glass-card p-5 transition-colors duration-300 hover:border-white/30"
+        className="group relative h-full cursor-pointer overflow-hidden rounded-[28px] glass-card p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/30"
       >
         {/* Liquid Glass Specular Glare Sweep */}
         <div
@@ -156,8 +137,8 @@ function SpotlightCard({ app }: { app: AppProject }) {
             </a>
           </div>
         </div>
-      </motion.article>
-    </motion.div>
+      </article>
+    </div>
   );
 }
 
