@@ -28,10 +28,10 @@ export function Preloader() {
           >
             <img
               src="/logo.svg"
-              alt="Mosyahi Logo"
-              className="h-10 w-10 rounded-xl shadow-lg shadow-cyan-500/30"
+              alt="Mosyahi"
+              className="h-11 w-11 rounded-2xl shadow-lg shadow-blue-500/30"
             />
-            <span>mosyahi.my.id</span>
+            <span>MOSYAHI</span>
           </motion.div>
 
           <div className="mt-6 h-[2px] w-44 overflow-hidden rounded-full bg-white/10">

@@ -312,7 +312,7 @@ export const UI_COPY = {
       searchPlaceholder: "Cari aplikasi...",
     },
     hero: {
-      status: "6 Aplikasi Aktif di Ekosistem mosyahi.my.id",
+      status: "6 Aplikasi Aktif di Ekosistem Mosyahi",
       titleLine1: "Membangun Ekosistem",
       titleAccent: "Produk Digital",
       titleLine2: "Yang Cepat, Indah & Bermanfaat.",
@@ -333,7 +333,7 @@ export const UI_COPY = {
     },
     bento: {
       eyebrow: "KATALOG EKOSISTEM",
-      title: "Seluruh Aplikasi di mosyahi.my.id",
+      title: "Seluruh Aplikasi Mosyahi",
       subtitle:
         "Filter berdasarkan kategori, salin subdomain dalam 1 klik, atau buka panel detail untuk melihat fitur & tech stack.",
       categories: {
@@ -368,7 +368,7 @@ export const UI_COPY = {
     footer: {
       eyebrow: "ARSITEKTUR EKOSISTEM",
       title: "Dibangun untuk Kecepatan, Estetika & Akses Terbuka",
-      desc: "Seluruh aplikasi di mosyahi.my.id dirancang guest-first, ringan, responsif di segala layar, dan bebas hambatan untuk digunakan sehari-hari.",
+      desc: "Seluruh aplikasi Mosyahi dirancang guest-first, ringan, responsif di segala layar, dan bebas hambatan untuk digunakan sehari-hari.",
       stats: [
         { value: "6", label: "Produk Aktif" },
         { value: "100%", label: "Gratis & Guest-First" },
@@ -387,7 +387,7 @@ export const UI_COPY = {
       searchPlaceholder: "Search apps...",
     },
     hero: {
-      status: "6 Live Applications across mosyahi.my.id",
+      status: "6 Live Applications in the Mosyahi Ecosystem",
       titleLine1: "Crafting an Ecosystem of",
       titleAccent: "Digital Products",
       titleLine2: "Built for Speed, Craft & Impact.",
@@ -408,7 +408,7 @@ export const UI_COPY = {
     },
     bento: {
       eyebrow: "ECOSYSTEM DIRECTORY",
-      title: "All Applications on mosyahi.my.id",
+      title: "All Mosyahi Applications",
       subtitle:
         "Filter by domain, copy subdomain URLs in one click, or open the deep-dive drawer for features & tech stack.",
       categories: {
@@ -443,7 +443,7 @@ export const UI_COPY = {
     footer: {
       eyebrow: "ECOSYSTEM ARCHITECTURE",
       title: "Engineered for Speed, Craft & Open Access",
-      desc: "Every product on mosyahi.my.id is built guest-first, ultra-responsive across devices, and crafted with obsessive attention to interaction design.",
+      desc: "Every Mosyahi product is built guest-first, ultra-responsive across devices, and crafted with obsessive attention to interaction design.",
       stats: [
         { value: "6", label: "Live Products" },
         { value: "100%", label: "Free & Guest-First" },

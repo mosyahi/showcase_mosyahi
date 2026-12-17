@@ -188,7 +188,7 @@ export function BentoShowcase() {
           </div>
 
           {/* iOS Segmented Liquid Glass Filter Pills */}
-          <div className="liquid-glass inline-flex flex-wrap gap-1 rounded-full p-1">
+          <div className="liquid-glass grid w-full grid-cols-2 gap-1.5 rounded-2xl p-1.5 sm:inline-flex sm:w-auto sm:rounded-full sm:p-1">
             {categories.map((cat) => {
               const active = category === cat;
               return (
@@ -196,7 +196,7 @@ export function BentoShowcase() {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                  className={`relative rounded-xl px-3.5 py-2 text-center text-xs font-semibold whitespace-nowrap transition-colors sm:rounded-full sm:px-4 ${
                     active
                       ? "text-white"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -206,7 +206,7 @@ export function BentoShowcase() {
                     <motion.span
                       layoutId="category-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/25"
+                      className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/25 sm:rounded-full"
                     />
                   )}
                   {copy.categories[cat]}

@@ -25,13 +25,10 @@ export function FloatingNav() {
           <a href="#top" className="group flex items-center gap-2.5 pl-1">
             <img
               src="/logo.svg"
-              alt="Mosyahi Logo"
-              className="h-8 w-8 rounded-full shadow-md shadow-cyan-500/25 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
+              alt="Mosyahi"
+              className="h-8 w-8 rounded-xl shadow-md shadow-blue-500/20 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
             />
-            <div className="flex flex-col leading-none">
-              <span className="font-display text-sm font-bold tracking-tight">mosyahi</span>
-              <span className="font-mono text-[10px] text-cyan-400">.my.id</span>
-            </div>
+            <span className="font-display text-base font-bold tracking-tight">Mosyahi</span>
           </a>
 
           <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 text-xs font-medium text-[var(--text-secondary)] md:flex">

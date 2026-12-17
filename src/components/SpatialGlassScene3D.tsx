@@ -226,7 +226,7 @@ export function SpatialGlassScene3D() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-90"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-45 sm:opacity-65"
     />
   );
 }

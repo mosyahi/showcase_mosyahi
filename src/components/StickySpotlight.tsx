@@ -38,10 +38,10 @@ export function StickySpotlight() {
                   key={app.id}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={`group relative w-full rounded-2xl p-4 text-left transition-all border ${
+                  className={`group relative w-full rounded-2xl p-4 text-left transition-all glass-card ${
                     selected
-                      ? "glass-card border-cyan-400/50 shadow-lg shadow-cyan-500/10"
-                      : "border-[var(--border-subtle)] bg-transparent hover:bg-white/[0.03]"
+                      ? "border-cyan-400/60 shadow-lg shadow-cyan-500/15 ring-1 ring-cyan-400/30"
+                      : "opacity-85 hover:opacity-100 hover:border-white/25"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
