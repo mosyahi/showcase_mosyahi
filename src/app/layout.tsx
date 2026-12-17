@@ -22,16 +22,19 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mosyahi — Digital Product Ecosystem | mosyahi.my.id",
+  title: "Mosyahi — Digital Product Ecosystem",
   description:
     "Interactive showcase of digital products crafted by Mosyahi: JaboTransit 3D, Anteroid Space Explorer, MyDevice Rust Desktop Utility, Urusin, RuangOrtu, and CATSimulasi.",
   metadataBase: new URL("https://mosyahi.my.id"),
+  verification: {
+    google: "UiJFN5tpAGz_GE6zcoSrVNe8LEs-uap1kf7j2IwzQfY",
+  },
   openGraph: {
     title: "Mosyahi — Digital Product Ecosystem",
     description:
       "Explore 6 interactive web, 3D WebGL, and native Rust applications built for Indonesia and beyond.",
     url: "https://mosyahi.my.id",
-    siteName: "mosyahi.my.id",
+    siteName: "Mosyahi",
     type: "website",
   },
 };
