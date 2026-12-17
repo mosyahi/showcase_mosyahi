@@ -77,7 +77,7 @@ export function CommandPalette() {
                           setCommandOpen(false);
                           setSelectedApp(app);
                         }}
-                        className="flex flex-1 items-center gap-3 text-left"
+                        className="flex min-w-0 flex-1 items-center gap-3 text-left"
                       >
                         <span
                           className={`h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r ${app.accentFrom} ${app.accentTo}`}

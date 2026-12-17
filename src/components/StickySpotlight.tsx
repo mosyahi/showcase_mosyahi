@@ -14,7 +14,7 @@ export function StickySpotlight() {
   const activeApp = APPS[activeIndex];
 
   return (
-    <section id="spotlight" className="relative py-24 sm:py-32">
+    <section id="spotlight" className="relative scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold tracking-[0.22em] text-cyan-400">

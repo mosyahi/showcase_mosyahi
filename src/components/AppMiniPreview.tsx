@@ -64,10 +64,10 @@ export function AppMiniPreview({
               <motion.circle
                 cx={node.cx}
                 cy={node.cy}
-                r="10"
+                r="11"
                 fill={node.c}
-                opacity="0.2"
-                animate={{ r: [7, 14, 7], opacity: [0.3, 0.08, 0.3] }}
+                initial={{ opacity: 0.28 }}
+                animate={{ opacity: [0.32, 0.08, 0.32] }}
                 transition={{ duration: 2.2, delay: i * 0.35, repeat: Infinity }}
               />
               <circle cx={node.cx} cy={node.cy} r="4.5" fill={node.c} />

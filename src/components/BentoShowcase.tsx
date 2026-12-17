@@ -96,12 +96,12 @@ function SpotlightCard({ app }: { app: AppProject }) {
         </div>
 
         {/* Action bar */}
-        <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
-          <div className="flex items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-white/5 px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-cyan-400/50 hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-white/5 px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-cyan-400/50 hover:text-[var(--text-primary)]"
             >
               {copied ? (
                 <>
@@ -122,7 +122,7 @@ function SpotlightCard({ app }: { app: AppProject }) {
                 e.stopPropagation();
                 setSelectedApp(app);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-white/5 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-white/30 hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-white/5 px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-white/30 hover:text-[var(--text-primary)]"
             >
               <Maximize2 className="h-3 w-3" />
               {copy.details}
@@ -134,7 +134,7 @@ function SpotlightCard({ app }: { app: AppProject }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className={`inline-flex items-center gap-1 rounded-xl bg-gradient-to-r ${app.accentFrom} ${app.accentTo} px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition hover:scale-105`}
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-xl bg-gradient-to-r ${app.accentFrom} ${app.accentTo} px-3 py-1.5 text-xs font-semibold text-white shadow-md transition hover:scale-105`}
           >
             {copy.visit}
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -156,7 +156,7 @@ export function BentoShowcase() {
   const categories: CategoryId[] = ["all", "3d", "tools", "life"];
 
   return (
-    <section id="apps" className="relative py-24 sm:py-32">
+    <section id="apps" className="relative scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
