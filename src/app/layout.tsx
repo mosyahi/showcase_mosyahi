@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 import { AppProvider } from "@/components/AppProvider";
 
 const spaceGrotesk = Space_Grotesk({
@@ -53,6 +54,7 @@ export default function RootLayout({
     >
       <body className="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
         <AppProvider>{children}</AppProvider>
+        <Analytics />
       </body>
     </html>
   );
