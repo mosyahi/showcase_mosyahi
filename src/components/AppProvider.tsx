@@ -33,7 +33,7 @@ export function AppProvider({
   const [theme, setTheme] = useState<Theme>("light");
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedApp, setSelectedApp] = useState<AppProject | null>(null);
-  const [github, setGithub] = useState<GitHubEcosystemData>(initialGithub);
+  const [github] = useState<GitHubEcosystemData>(initialGithub);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -49,22 +49,6 @@ export function AppProvider({
     } else {
       document.documentElement.setAttribute("data-theme", "light");
     }
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/github-ecosystem")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: GitHubEcosystemData | null) => {
-        if (cancelled || !data) return;
-        setGithub(data);
-      })
-      .catch(() => {
-        // Keep initial SSR data silently
-      });
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
   useEffect(() => {

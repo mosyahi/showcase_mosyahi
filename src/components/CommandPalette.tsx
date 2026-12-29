@@ -53,6 +53,9 @@ export function CommandPalette() {
           className="fixed inset-0 z-[9999] flex items-start justify-center bg-black/60 px-4 pt-20 backdrop-blur-sm"
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={copy.placeholder}
             initial={{ opacity: 0, scale: 0.95, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
@@ -63,14 +66,15 @@ export function CommandPalette() {
             className="neo-card-lg w-full max-w-lg overflow-hidden rounded-2xl"
           >
             <div className="flex items-center gap-3 border-b-2 border-[var(--border-color)] bg-[#faae2b] px-4 py-3 text-[#18181b]">
-              <Search className="h-4 w-4 shrink-0" />
+              <Search aria-hidden="true" className="h-4 w-4 shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={copy.placeholder}
-                className="w-full bg-transparent text-sm font-bold text-[#18181b] outline-none placeholder:text-[#18181b]/65"
+                aria-label={copy.placeholder}
+                className="w-full bg-transparent text-sm font-bold text-[#18181b] outline-none placeholder:text-[#18181b]/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181b]"
               />
               <kbd className="rounded border-2 border-[#18181b] bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold">
                 ESC

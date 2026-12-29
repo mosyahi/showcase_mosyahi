@@ -16,68 +16,43 @@ export function HeroConstellation() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Bold Playful Saweria Headline */}
           <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="neo-sticker inline-flex items-center gap-2 rounded-full bg-[#82e4d8] px-3.5 py-1.5 font-mono text-xs font-extrabold text-[#18181b]"
-            >
-              <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+            <div className="neo-sticker inline-flex items-center gap-2 rounded-full bg-[#82e4d8] px-3.5 py-1.5 font-mono text-xs font-extrabold text-[#18181b]">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
               {copy.badge}
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl"
-            >
+            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
               {copy.titleStart}{" "}
               <span className="neo-sticker inline-block -rotate-1 rounded-xl bg-[#faae2b] px-3 py-0.5 text-[#18181b]">
                 {copy.titleHighlight}
               </span>{" "}
               <span className="mt-1.5 block">{copy.titleEnd}</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.16 }}
-              className="mt-5 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base lg:text-lg"
-            >
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base lg:text-lg">
               {copy.subtitle}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.24 }}
-              className="mt-7 flex flex-wrap gap-3"
-            >
+            <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#catalog"
                 className="neo-btn inline-flex items-center gap-2 rounded-xl bg-[#faae2b] px-5 py-3 text-sm font-extrabold text-[#18181b]"
               >
                 {copy.ctaCatalog}
-                <ArrowDown className="h-4 w-4" />
+                <ArrowDown aria-hidden="true" className="h-4 w-4" />
               </a>
               <a
                 href="#deep-dive"
                 className="neo-btn-surface inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-extrabold"
               >
-                <BookOpen className="h-4 w-4" />
+                <BookOpen aria-hidden="true" className="h-4 w-4" />
                 {copy.ctaDeepDive}
               </a>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right: Shadowed Saweria Ecosystem Snapshot Box */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.18 }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <div className="neo-card-lg rounded-2xl p-5">
               <div className="flex items-center justify-between border-b-2 border-[var(--border-color)] pb-3">
                 <span className="font-display text-sm font-extrabold">{copy.summaryTitle}</span>
@@ -135,18 +110,18 @@ export function HeroConstellation() {
                 className="mt-4 flex items-center justify-between rounded-xl border-2 border-[var(--border-color)] bg-[var(--bg-subtle)] px-3.5 py-2.5 font-mono text-xs font-bold transition hover:bg-[#faae2b] hover:text-[#18181b]"
               >
                 <span className="flex items-center gap-2">
-                  <Github className="h-4 w-4" />
+                  <Github aria-hidden="true" className="h-4 w-4" />
                   github.com/mosyahi
                 </span>
                 <span>{github.publicRepos} repos →</span>
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Playful Saweria Neo-Brutalist Moving Ticker */}
-      <div className="overflow-hidden border-y-2 border-[#18181b] bg-[#faae2b] py-2.5 text-[#18181b]">
+      <div aria-hidden="true" className="overflow-hidden border-y-2 border-[#18181b] bg-[#faae2b] py-2.5 text-[#18181b]">
         <div className="flex w-max animate-neo-ticker items-center gap-8 font-mono text-xs font-extrabold uppercase tracking-wide">
           {[...ticker, ...ticker].map((item, idx) => (
             <span key={`${item}-${idx}`} className="flex items-center gap-3 whitespace-nowrap">

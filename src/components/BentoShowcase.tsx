@@ -26,10 +26,14 @@ function ProjectNeoCard({ app, idx }: { app: AppProject; idx: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.35, delay: idx * 0.05 }}
-      onClick={() => setSelectedApp(app)}
-      className="neo-card neo-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl p-4"
+      className="neo-card neo-interactive flex h-full flex-col justify-between rounded-2xl p-4"
     >
-      <div>
+      <button
+        type="button"
+        onClick={() => setSelectedApp(app)}
+        aria-label={`${copy.detail} ${app.name}`}
+        className="w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--border-color)] rounded-xl"
+      >
         {/* Colored Saweria-style header strip (always vibrant pastel with crisp ink) */}
         <div
           style={{ backgroundColor: app.pastelBg }}
@@ -66,7 +70,7 @@ function ProjectNeoCard({ app, idx }: { app: AppProject; idx: number }) {
             </span>
           ))}
         </div>
-      </div>
+      </button>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[var(--border-color)] pt-3.5">
         <div className="flex items-center gap-1.5">
@@ -75,15 +79,16 @@ function ProjectNeoCard({ app, idx }: { app: AppProject; idx: number }) {
             onClick={handleCopy}
             className="inline-flex items-center gap-1 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-subtle)] px-2.5 py-1.5 font-mono text-[11px] font-bold transition hover:bg-[#faae2b] hover:text-[#18181b]"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? (
+              <Check aria-hidden="true" className="h-3.5 w-3.5 text-emerald-600" />
+            ) : (
+              <Copy aria-hidden="true" className="h-3.5 w-3.5" />
+            )}
             {copied ? copy.copied : copy.copy}
           </button>
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedApp(app);
-            }}
+            onClick={() => setSelectedApp(app)}
             className="rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-extrabold transition hover:bg-[var(--bg-subtle)]"
           >
             {copy.detail}
@@ -94,11 +99,10 @@ function ProjectNeoCard({ app, idx }: { app: AppProject; idx: number }) {
           href={app.url}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
           className="neo-btn inline-flex items-center gap-1 rounded-lg bg-[#faae2b] px-3 py-1.5 text-xs font-extrabold text-[#18181b]"
         >
           {copy.visit}
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
         </a>
       </div>
     </motion.article>

@@ -24,7 +24,7 @@ export function FloatingNav() {
         {/* Left: Brand */}
         <a href="#top" className="group flex items-center gap-2.5">
           <div className="neo-sticker-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white transition-transform group-hover:-translate-y-0.5">
-            <img src="/logo.svg" alt="Mosyahi" className="h-6 w-6" />
+            <img src="/logo.svg" alt="Mosyahi" width={24} height={24} className="h-6 w-6" />
           </div>
           <div className="leading-none">
             <div className="font-display text-base font-extrabold tracking-tight">Mosyahi</div>
@@ -33,7 +33,7 @@ export function FloatingNav() {
         </a>
 
         {/* Center Links */}
-        <nav className="hidden items-center gap-6 text-xs font-extrabold md:flex">
+        <nav aria-label="Navigasi Utama" className="hidden items-center gap-6 text-xs font-extrabold md:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -53,7 +53,7 @@ export function FloatingNav() {
             aria-label="Search apps"
             className="neo-btn-surface hidden h-9 w-9 items-center justify-center rounded-lg sm:flex"
           >
-            <Search className="h-4 w-4" />
+            <Search aria-hidden="true" className="h-4 w-4" />
           </button>
 
           <button
@@ -71,7 +71,11 @@ export function FloatingNav() {
             aria-label="Toggle theme"
             className="neo-btn-surface flex h-9 w-9 items-center justify-center rounded-lg"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4 text-[#faae2b]" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? (
+              <Sun aria-hidden="true" className="h-4 w-4 text-[#faae2b]" />
+            ) : (
+              <Moon aria-hidden="true" className="h-4 w-4" />
+            )}
           </button>
 
           <a
@@ -80,7 +84,7 @@ export function FloatingNav() {
             rel="noopener noreferrer"
             className="neo-btn inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#faae2b] px-3 text-xs font-extrabold text-[#18181b] sm:px-3.5"
           >
-            <Coffee className="h-3.5 w-3.5" />
+            <Coffee aria-hidden="true" className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{copy.support}</span>
             <span className="sm:hidden">{copy.supportShort}</span>
           </a>
@@ -89,9 +93,14 @@ export function FloatingNav() {
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
             className="neo-btn-surface flex h-9 w-9 items-center justify-center rounded-lg md:hidden"
           >
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {menuOpen ? (
+              <X aria-hidden="true" className="h-4 w-4" />
+            ) : (
+              <Menu aria-hidden="true" className="h-4 w-4" />
+            )}
           </button>
         </div>
       </div>

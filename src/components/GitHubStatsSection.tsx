@@ -94,22 +94,23 @@ export function GitHubStatsSection() {
         </div>
 
         {/* Scrollable 53-week Heatmap Grid */}
-        <div className="overflow-x-auto pb-2">
+        <div
+          className="overflow-x-auto pb-2"
+          role="img"
+          aria-label={`GitHub contribution heatmap for mosyahi: ${github.totalContributions.toLocaleString()} ${copy.contribTitle}`}
+        >
           <div className="inline-grid grid-flow-col gap-1">
             {weeks.map((week, wIdx) => (
               <div key={wIdx} className="grid grid-rows-7 gap-1">
                 {week.map((day, dIdx) =>
                   day ? (
-                    <button
+                    <span
                       key={day.date}
-                      type="button"
                       onMouseEnter={() => setHoveredDay(day)}
-                      onFocus={() => setHoveredDay(day)}
                       onClick={() => setHoveredDay(day)}
                       title={`${day.date}: ${day.count} ${copy.contribWord}`}
                       style={{ backgroundColor: LEVEL_COLORS[day.level] }}
-                      className="h-3 w-3 rounded-[3px] border border-[var(--border-color)]/25 transition-transform hover:z-10 hover:scale-125 hover:border-[var(--border-color)] sm:h-3.5 sm:w-3.5"
-                      aria-label={`${day.date}: ${day.count} ${copy.contribWord}`}
+                      className="block h-3 w-3 cursor-pointer rounded-[3px] border border-[var(--border-color)]/25 transition-transform hover:z-10 hover:scale-125 hover:border-[var(--border-color)] sm:h-3.5 sm:w-3.5"
                     />
                   ) : (
                     <span key={`empty-${wIdx}-${dIdx}`} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />

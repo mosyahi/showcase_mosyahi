@@ -50,6 +50,9 @@ export function AppDetailModal() {
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedApp.name}
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -63,9 +66,9 @@ export function AppDetailModal() {
               type="button"
               onClick={() => setSelectedApp(null)}
               aria-label={copy.close}
-              className="neo-btn-surface absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg"
+              className="neo-btn-surface absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181b]"
             >
-              <X className="h-4 w-4" />
+              <X aria-hidden="true" className="h-4 w-4" />
             </button>
 
             <div className="flex flex-wrap items-center gap-2 pr-12">
