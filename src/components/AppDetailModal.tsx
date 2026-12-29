@@ -20,10 +20,13 @@ export function AppDetailModal() {
 
   useEffect(() => {
     if (!selectedApp) return;
-    const prev = document.body.style.overflow;
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
     };
   }, [selectedApp]);
 
@@ -52,7 +55,9 @@ export function AppDetailModal() {
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="neo-card-lg relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-5 sm:p-7"
+            onWheel={(e) => e.stopPropagation()}
+            data-lenis-prevent
+            className="neo-card-lg relative max-h-[90vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-2xl p-5 sm:p-7"
           >
             <button
               type="button"

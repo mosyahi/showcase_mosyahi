@@ -18,6 +18,18 @@ export function CommandPalette() {
     setMounted(true);
   }, []);
 
+  useEffect(() => {
+    if (!commandOpen) return;
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+    };
+  }, [commandOpen]);
+
   const q = query.trim().toLowerCase();
   const filteredApps = APPS.filter(
     (a) =>
@@ -46,6 +58,8 @@ export function CommandPalette() {
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
+            onWheel={(e) => e.stopPropagation()}
+            data-lenis-prevent
             className="neo-card-lg w-full max-w-lg overflow-hidden rounded-2xl"
           >
             <div className="flex items-center gap-3 border-b-2 border-[var(--border-color)] bg-[#faae2b] px-4 py-3 text-[#18181b]">
@@ -63,7 +77,10 @@ export function CommandPalette() {
               </kbd>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto p-3">
+            <div
+              data-lenis-prevent
+              className="max-h-[60vh] overflow-y-auto overscroll-contain p-3"
+            >
               <div className="px-2 py-1 font-mono text-[10px] font-extrabold uppercase text-[var(--muted)]">
                 {copy.appsGroup}
               </div>

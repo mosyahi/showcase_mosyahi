@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { type AppProject, type Lang } from "@/lib/i18n";
 import { FALLBACK_GITHUB, type GitHubEcosystemData } from "@/lib/github";
@@ -34,6 +34,7 @@ export function AppProvider({
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedApp, setSelectedApp] = useState<AppProject | null>(null);
   const [github, setGithub] = useState<GitHubEcosystemData>(initialGithub);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const savedLang = localStorage.getItem("mosyahi_lang") as Lang | null;
@@ -72,6 +73,7 @@ export function AppProvider({
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -82,9 +84,20 @@ export function AppProvider({
 
     return () => {
       cancelAnimationFrame(rafId);
+      lenisRef.current = null;
       lenis.destroy();
     };
   }, []);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (selectedApp || commandOpen) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [selectedApp, commandOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
