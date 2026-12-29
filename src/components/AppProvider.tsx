@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import Lenis from "lenis";
 import { type AppProject, type Lang } from "@/lib/i18n";
+import { FALLBACK_GITHUB, type GitHubEcosystemData } from "@/lib/github";
 
 type Theme = "dark" | "light";
 
@@ -16,31 +17,58 @@ interface AppContextValue {
   setCommandOpen: React.Dispatch<React.SetStateAction<boolean>>;
   selectedApp: AppProject | null;
   setSelectedApp: (app: AppProject | null) => void;
+  github: GitHubEcosystemData;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-export function AppProvider({ children }: { children: React.ReactNode }) {
+export function AppProvider({
+  children,
+  initialGithub = FALLBACK_GITHUB,
+}: {
+  children: React.ReactNode;
+  initialGithub?: GitHubEcosystemData;
+}) {
   const [lang, setLangState] = useState<Lang>("id");
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedApp, setSelectedApp] = useState<AppProject | null>(null);
+  const [github, setGithub] = useState<GitHubEcosystemData>(initialGithub);
 
   useEffect(() => {
     const savedLang = localStorage.getItem("mosyahi_lang") as Lang | null;
     if (savedLang === "id" || savedLang === "en") {
       setLangState(savedLang);
+      document.documentElement.lang = savedLang;
     }
     const savedTheme = localStorage.getItem("mosyahi_theme") as Theme | null;
     if (savedTheme === "dark" || savedTheme === "light") {
       setTheme(savedTheme);
       document.documentElement.setAttribute("data-theme", savedTheme);
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
     }
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    fetch("/api/github-ecosystem")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: GitHubEcosystemData | null) => {
+        if (cancelled || !data) return;
+        setGithub(data);
+      })
+      .catch(() => {
+        // Keep initial SSR data silently
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -99,6 +127,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setCommandOpen,
         selectedApp,
         setSelectedApp,
+        github,
       }}
     >
       {children}

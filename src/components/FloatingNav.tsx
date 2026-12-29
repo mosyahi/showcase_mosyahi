@@ -1,103 +1,136 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
-import { Command, Moon, Sun } from "lucide-react";
-import { useApp } from "./AppProvider";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Coffee, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { UI_COPY } from "@/lib/i18n";
+import { useApp } from "./AppProvider";
 
 export function FloatingNav() {
   const { lang, setLang, theme, toggleTheme, setCommandOpen } = useApp();
   const copy = UI_COPY[lang].nav;
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const links = [
+    { href: "#catalog", label: copy.catalog },
+    { href: "#deep-dive", label: copy.deepDive },
+    { href: "#stats", label: copy.stats },
+    { href: "#about", label: copy.about },
+  ];
 
   return (
-    <>
-      {/* Liquid Glass Top Scroll Progress Line */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500"
-      />
+    <header className="sticky top-0 z-50 w-full border-b-2 border-[var(--border-color)] bg-[var(--bg-card)]">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        {/* Left: Brand */}
+        <a href="#top" className="group flex items-center gap-2.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-[#18181b] bg-white shadow-[2px_2px_0_#18181b] transition-transform group-hover:-translate-y-0.5">
+            <img src="/logo.svg" alt="Mosyahi" className="h-6 w-6" />
+          </div>
+          <div className="leading-none">
+            <div className="font-display text-base font-extrabold tracking-tight">Mosyahi</div>
+            <div className="font-mono text-[10px] text-[var(--muted)]">indie builder</div>
+          </div>
+        </a>
 
-      <header className="fixed top-4 left-0 right-0 z-50 mx-auto flex max-w-4xl items-center justify-center px-4">
-        {/* Dynamic Island Liquid Glass Pill */}
-        <nav className="nav-liquid-glass flex w-full items-center justify-between rounded-full px-3 py-2 sm:px-4">
-          <a href="#top" className="group flex items-center gap-2.5 pl-1">
-            <img
-              src="/logo.svg"
-              alt="Mosyahi"
-              className="h-8 w-8 rounded-xl shadow-md shadow-blue-500/20 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
-            />
-            <span className="font-display text-base font-bold tracking-tight">Mosyahi</span>
+        {/* Center Links */}
+        <nav className="hidden items-center gap-6 text-xs font-extrabold md:flex">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="rounded-md px-2 py-1 transition hover:bg-[#faae2b] hover:text-[#18181b]"
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            aria-label="Search apps"
+            className="neo-btn-surface hidden h-9 w-9 items-center justify-center rounded-lg sm:flex"
+          >
+            <Search className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setLang(lang === "id" ? "en" : "id")}
+            className="neo-btn-surface h-9 rounded-lg px-2.5 font-mono text-xs font-bold uppercase"
+            aria-label="Switch language"
+          >
+            {lang}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="neo-btn-surface flex h-9 w-9 items-center justify-center rounded-lg"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4 text-[#faae2b]" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <a
+            href="https://saweria.co/mosyahi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="neo-btn inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#faae2b] px-3 text-xs font-extrabold text-[#18181b] sm:px-3.5"
+          >
+            <Coffee className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{copy.support}</span>
+            <span className="sm:hidden">{copy.supportShort}</span>
           </a>
 
-          <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 text-xs font-medium text-[var(--text-secondary)] md:flex">
-            {[
-              { href: "#top", label: copy.ecosystem },
-              { href: "#spotlight", label: copy.spotlight },
-              { href: "#apps", label: copy.apps },
-              { href: "#about", label: copy.about },
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-3.5 py-1.5 transition hover:bg-white/10 hover:text-[var(--text-primary)]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            className="neo-btn-surface flex h-9 w-9 items-center justify-center rounded-lg md:hidden"
+          >
+            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
 
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setCommandOpen(true)}
-              className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition hover:border-cyan-400/50 hover:text-[var(--text-primary)]"
-              aria-label="Open command palette"
-            >
-              <Command className="h-3.5 w-3.5 text-cyan-400" />
-              <kbd className="hidden font-mono text-[10px] sm:inline">Ctrl K</kbd>
-            </button>
-
-            <div className="flex items-center rounded-full border border-white/15 bg-white/[0.06] p-0.5 font-mono text-[11px]">
-              {(["id", "en"] as const).map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setLang(code)}
-                  className={`relative rounded-full px-2.5 py-1 uppercase transition-colors ${
-                    lang === code
-                      ? "text-white"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="overflow-hidden border-t-2 border-[var(--border-color)] bg-[var(--bg-card)] md:hidden"
+          >
+            <div className="space-y-1.5 px-4 py-3">
+              {links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-lg border-2 border-transparent px-3 py-2 text-sm font-bold hover:border-[#18181b] hover:bg-[#faae2b] hover:text-[#18181b]"
                 >
-                  {lang === code && (
-                    <motion.span
-                      layoutId="lang-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 shadow-sm"
-                    />
-                  )}
-                  {code}
-                </button>
+                  {l.label}
+                </a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setCommandOpen(true);
+                }}
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-bold hover:bg-[var(--bg-subtle)]"
+              >
+                <Search className="h-4 w-4" />
+                <span>{lang === "id" ? "Cari aplikasi…" : "Search apps…"}</span>
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[var(--text-secondary)] transition hover:border-white/35 hover:text-[var(--text-primary)]"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4 text-amber-300" />
-              ) : (
-                <Moon className="h-4 w-4 text-indigo-500" />
-              )}
-            </button>
-          </div>
-        </nav>
-      </header>
-    </>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

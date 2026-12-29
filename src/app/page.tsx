@@ -1,27 +1,21 @@
-import { SpatialGlassScene3D } from "@/components/SpatialGlassScene3D";
-import { Preloader } from "@/components/Preloader";
 import { FloatingNav } from "@/components/FloatingNav";
 import { HeroConstellation } from "@/components/HeroConstellation";
-import { TechMarquee } from "@/components/TechMarquee";
-import { StickySpotlight } from "@/components/StickySpotlight";
 import { BentoShowcase } from "@/components/BentoShowcase";
+import { DeepDiveSection } from "@/components/DeepDiveSection";
+import { GitHubStatsSection } from "@/components/GitHubStatsSection";
 import { EcosystemFooter } from "@/components/EcosystemFooter";
-import { IosFloatingDock } from "@/components/IosFloatingDock";
 import { AppDetailModal } from "@/components/AppDetailModal";
 import { CommandPalette } from "@/components/CommandPalette";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen bg-grid-pattern">
-      <SpatialGlassScene3D />
-      <Preloader />
+    <main className="min-h-screen">
       <FloatingNav />
       <HeroConstellation />
-      <TechMarquee />
-      <StickySpotlight />
       <BentoShowcase />
+      <DeepDiveSection />
+      <GitHubStatsSection />
       <EcosystemFooter />
-      <IosFloatingDock />
       <AppDetailModal />
       <CommandPalette />
     </main>

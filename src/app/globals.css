@@ -1,60 +1,74 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root,
-[data-theme="dark"] {
-  --bg-primary: #03050a;
-  --bg-secondary: #080c17;
-  --bg-card: rgba(12, 17, 30, 0.38);
-  --bg-card-hover: rgba(18, 25, 44, 0.5);
-  --border-subtle: rgba(255, 255, 255, 0.2);
-  --border-strong: rgba(255, 255, 255, 0.32);
-  --specular-top: rgba(255, 255, 255, 0.36);
-  --specular-bottom: rgba(255, 255, 255, 0.08);
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --glass-bg: rgba(12, 17, 30, 0.42);
-  --nav-glass-bg: rgba(8, 12, 22, 0.56);
-  --dock-bg: rgba(10, 15, 28, 0.54);
-  --grid-line: rgba(255, 255, 255, 0.032);
+[data-theme="light"] {
+  --bg-page: #fdfaf4;
+  --bg-band: #fff4d6;
+  --bg-card: #ffffff;
+  --bg-subtle: #f5f0e6;
+  --ink: #18181b;
+  --muted: #52525b;
+  --border-color: #18181b;
+  --shadow-color: #18181b;
+  --dot-color: rgba(24, 24, 27, 0.11);
+  --yellow: #faae2b;
+  --mint: #82e4d8;
+  --sky: #bae6fd;
+  --lavender: #ddd6fe;
+  --peach: #fed7aa;
+  --rose: #fecdd3;
+  --lime: #bbf7d0;
+  --contrib-0: #ebe6dc;
+  --contrib-1: #bbf7d0;
+  --contrib-2: #4ade80;
+  --contrib-3: #16a34a;
+  --contrib-4: #14532d;
 }
 
-[data-theme="light"] {
-  --bg-primary: #eef2f9;
-  --bg-secondary: #e2e8f4;
-  --bg-card: rgba(255, 255, 255, 0.58);
-  --bg-card-hover: rgba(255, 255, 255, 0.76);
-  --border-subtle: rgba(255, 255, 255, 0.85);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --specular-top: rgba(255, 255, 255, 0.96);
-  --specular-bottom: rgba(15, 23, 42, 0.06);
-  --text-primary: #0b1120;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --glass-bg: rgba(255, 255, 255, 0.62);
-  --nav-glass-bg: rgba(255, 255, 255, 0.78);
-  --dock-bg: rgba(255, 255, 255, 0.74);
-  --grid-line: rgba(15, 23, 42, 0.04);
+[data-theme="dark"] {
+  --bg-page: #141417;
+  --bg-band: #1b1b22;
+  --bg-card: #1f1f26;
+  --bg-subtle: #282832;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --border-color: #3f3f46;
+  --shadow-color: #000000;
+  --dot-color: rgba(255, 255, 255, 0.08);
+  --yellow: #faae2b;
+  --mint: #5eead4;
+  --sky: #7dd3fc;
+  --lavender: #c4b5fd;
+  --peach: #fdba74;
+  --rose: #fda4af;
+  --lime: #86efac;
+  --contrib-0: #282832;
+  --contrib-1: #14532d;
+  --contrib-2: #15803d;
+  --contrib-3: #22c55e;
+  --contrib-4: #86efac;
 }
 
 html {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--bg-page);
+  color: var(--ink);
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--bg-page);
+  color: var(--ink);
   font-family: var(--font-sans);
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
   overflow-x: hidden;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .font-display {
@@ -65,132 +79,100 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Real Frosted Glassmorphism — standard backdrop-filter AFTER -webkit- so LightningCSS keeps BOTH */
-.nav-liquid-glass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%), var(--nav-glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--border-strong);
-  box-shadow:
-    inset 0 1px 0 0 var(--specular-top),
-    inset 0 -1px 0 0 var(--specular-bottom),
-    0 18px 44px -10px rgba(0, 0, 0, 0.55);
+/* Signature Saweria.co Neo-Brutalist Surfaces */
+.neo-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  box-shadow: 4px 4px 0 var(--shadow-color);
 }
 
-.liquid-glass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%), var(--glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--border-subtle);
-  box-shadow:
-    inset 0 1px 0 0 var(--specular-top),
-    inset 0 -1px 0 0 var(--specular-bottom),
-    0 20px 50px -12px rgba(0, 0, 0, 0.45);
+.neo-card-lg {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  box-shadow: 6px 6px 0 var(--shadow-color);
 }
 
-.glass-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%), var(--nav-glass-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid var(--border-strong);
-  box-shadow:
-    inset 0 1px 0 0 var(--specular-top),
-    inset 0 -1px 0 0 var(--specular-bottom),
-    0 24px 60px -15px rgba(0, 0, 0, 0.55);
+.neo-interactive {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 100%), var(--bg-card);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid var(--border-subtle);
-  box-shadow:
-    inset 0 1px 0 0 var(--specular-top),
-    inset 0 -1px 0 0 var(--specular-bottom),
-    0 18px 42px -14px rgba(0, 0, 0, 0.42);
+.neo-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-color);
 }
 
-.ios-dock {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%), var(--dock-bg);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid var(--border-strong);
-  box-shadow:
-    inset 0 1px 0 0 var(--specular-top),
-    0 24px 64px -10px rgba(0, 0, 0, 0.6);
+.neo-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color);
 }
 
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
+.neo-btn {
+  border: 2px solid #18181b;
+  box-shadow: 3px 3px 0 #18181b;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes liquidShimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #18181b;
 }
 
-.animate-liquid-text {
-  background-size: 220% 220%;
-  animation: liquidShimmer 7s ease-in-out infinite;
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #18181b;
 }
 
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.neo-btn-surface {
+  background-color: var(--bg-card);
+  color: var(--ink);
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.animate-marquee {
-  animation: marqueeScroll 28s linear infinite;
+.neo-btn-surface:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--shadow-color);
 }
 
-.animate-marquee:hover {
+.neo-btn-surface:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color);
+}
+
+/* Marquee ticker for Saweria energy */
+@keyframes neoTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-neo-ticker {
+  animation: neoTicker 24s linear infinite;
+}
+
+.animate-neo-ticker:hover {
   animation-play-state: paused;
 }
 
-@keyframes auroraDrift {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(32px, -24px, 0) scale(1.08);
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-.animate-aurora {
-  animation: auroraDrift 15s ease-in-out infinite;
-}
-
-.animate-aurora-delayed {
-  animation: auroraDrift 19s ease-in-out infinite reverse;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bg-subtle);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
+  background: #faae2b;
+  border: 2px solid var(--border-color);
   border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
 }

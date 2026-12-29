@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Github, Heart } from "lucide-react";
+import { Coffee, Github } from "lucide-react";
 import { APPS, UI_COPY } from "@/lib/i18n";
 import { useApp } from "./AppProvider";
 
@@ -10,81 +9,62 @@ export function EcosystemFooter() {
   const copy = UI_COPY[lang].footer;
 
   return (
-    <footer id="about" className="relative z-10 overflow-hidden border-t border-[var(--border-subtle)] pt-20 pb-32">
-      <div className="pointer-events-none absolute -bottom-24 left-1/2 h-72 w-[640px] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-500/15 via-violet-500/15 to-emerald-500/15 blur-[110px]" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <span className="font-mono text-xs font-semibold tracking-[0.22em] text-cyan-400">
-              {copy.eyebrow}
-            </span>
-            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              {copy.title}
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-              {copy.desc}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-6">
-            {copy.stats.map((s, idx) => (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                className="glass-card rounded-2xl p-4 text-center"
-              >
-                <div className="font-display text-2xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                  {s.value}
-                </div>
-                <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
-                  {s.label}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+    <footer id="about" className="scroll-mt-20 mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 sm:pb-16">
+      {/* Playful Saweria Support Callout Banner */}
+      <div className="flex flex-col justify-between gap-5 rounded-2xl border-2 border-[#18181b] bg-[#faae2b] p-6 text-[#18181b] shadow-[6px_6px_0_#18181b] sm:flex-row sm:items-center sm:p-8">
+        <div className="max-w-xl">
+          <h2 className="font-display text-2xl font-black leading-tight sm:text-3xl">
+            {copy.ctaTitle}
+          </h2>
+          <p className="mt-2 text-sm font-medium opacity-85">{copy.ctaDesc}</p>
         </div>
 
-        {/* Subdomain quick index */}
-        <div className="mt-12 flex flex-wrap gap-2 border-y border-[var(--border-subtle)] py-5">
-          {APPS.map((app) => (
-            <a
-              key={app.id}
-              href={app.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-[var(--border-subtle)] bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition hover:border-cyan-400/50 hover:text-[var(--text-primary)]"
-            >
-              {app.subdomain}
-            </a>
-          ))}
-        </div>
+        <a
+          href="https://saweria.co/mosyahi"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="neo-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-black text-[#18181b]"
+        >
+          <Coffee className="h-4 w-4" />
+          {copy.ctaBtn}
+        </a>
+      </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-[var(--text-muted)] sm:flex-row">
-          <p>{copy.rights}</p>
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/mosyahi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-[var(--text-primary)]"
-            >
-              <Github className="h-4 w-4" />
-              github.com/mosyahi
-            </a>
-            <a
-              href="https://saweria.co/mosyahi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-amber-400 transition hover:text-amber-300"
-            >
-              <Heart className="h-3.5 w-3.5" />
-              Saweria
-            </a>
-          </div>
+      {/* Subdomain Pills */}
+      <div className="mt-8 flex flex-wrap gap-2">
+        {APPS.map((app) => (
+          <a
+            key={app.id}
+            href={app.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-card)] px-3 py-1 font-mono text-xs font-bold transition hover:bg-[#82e4d8] hover:text-[#18181b]"
+          >
+            {app.subdomain}
+          </a>
+        ))}
+      </div>
+
+      <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t-2 border-[var(--border-color)] pt-6 text-xs font-mono font-bold text-[var(--muted)] sm:flex-row">
+        <span>{copy.rights}</span>
+        <div className="flex items-center gap-5">
+          <a
+            href="https://github.com/mosyahi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 transition hover:text-[var(--ink)]"
+          >
+            <Github className="h-4 w-4" />
+            github.com/mosyahi
+          </a>
+          <a
+            href="https://saweria.co/mosyahi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition hover:text-[var(--ink)]"
+          >
+            saweria.co/mosyahi
+          </a>
         </div>
       </div>
     </footer>
