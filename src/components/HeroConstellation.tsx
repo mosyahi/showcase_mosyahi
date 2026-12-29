@@ -20,7 +20,7 @@ export function HeroConstellation() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#18181b] bg-[#82e4d8] px-3.5 py-1.5 font-mono text-xs font-extrabold text-[#18181b] shadow-[3px_3px_0_#18181b]"
+              className="neo-sticker inline-flex items-center gap-2 rounded-full bg-[#82e4d8] px-3.5 py-1.5 font-mono text-xs font-extrabold text-[#18181b]"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
               {copy.badge}
@@ -33,7 +33,7 @@ export function HeroConstellation() {
               className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl"
             >
               {copy.titleStart}{" "}
-              <span className="inline-block -rotate-1 rounded-xl border-2 border-[#18181b] bg-[#faae2b] px-3 py-0.5 text-[#18181b] shadow-[4px_4px_0_#18181b]">
+              <span className="neo-sticker inline-block -rotate-1 rounded-xl bg-[#faae2b] px-3 py-0.5 text-[#18181b]">
                 {copy.titleHighlight}
               </span>{" "}
               <span className="mt-1.5 block">{copy.titleEnd}</span>
@@ -89,7 +89,7 @@ export function HeroConstellation() {
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <motion.div
                   whileHover={{ rotate: -1.5, scale: 1.03 }}
-                  className="rounded-xl border-2 border-[#18181b] bg-[#a5f3fc] p-3.5 text-[#18181b] shadow-[3px_3px_0_#18181b]"
+                  className="neo-sticker rounded-xl bg-[#a5f3fc] p-3.5 text-[#18181b]"
                 >
                   <div className="font-display text-2xl font-black leading-none">{APPS.length}</div>
                   <div className="mt-1.5 text-xs font-bold opacity-85">{copy.statApps}</div>
@@ -97,7 +97,7 @@ export function HeroConstellation() {
 
                 <motion.div
                   whileHover={{ rotate: 1.5, scale: 1.03 }}
-                  className="rounded-xl border-2 border-[#18181b] bg-[#fef08a] p-3.5 text-[#18181b] shadow-[3px_3px_0_#18181b]"
+                  className="neo-sticker rounded-xl bg-[#fef08a] p-3.5 text-[#18181b]"
                 >
                   <div className="flex items-center gap-1 font-display text-2xl font-black leading-none">
                     <span>{github.totalStars.toLocaleString()}</span>
@@ -108,7 +108,7 @@ export function HeroConstellation() {
 
                 <motion.div
                   whileHover={{ rotate: 1.5, scale: 1.03 }}
-                  className="rounded-xl border-2 border-[#18181b] bg-[#fed7aa] p-3.5 text-[#18181b] shadow-[3px_3px_0_#18181b]"
+                  className="neo-sticker rounded-xl bg-[#fed7aa] p-3.5 text-[#18181b]"
                 >
                   <div className="font-display text-2xl font-black leading-none">
                     {github.mydeviceTotalDownloads.toLocaleString()}+
@@ -118,7 +118,7 @@ export function HeroConstellation() {
 
                 <motion.div
                   whileHover={{ rotate: -1.5, scale: 1.03 }}
-                  className="rounded-xl border-2 border-[#18181b] bg-[#fecdd3] p-3.5 text-[#18181b] shadow-[3px_3px_0_#18181b]"
+                  className="neo-sticker rounded-xl bg-[#fecdd3] p-3.5 text-[#18181b]"
                 >
                   <div className="flex items-center gap-1 font-display text-2xl font-black leading-none">
                     <span>{github.totalContributions.toLocaleString()}</span>

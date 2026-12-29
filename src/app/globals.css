@@ -32,27 +32,28 @@
 }
 
 [data-theme="dark"] {
-  --bg-page: #141417;
-  --bg-band: #1b1b22;
-  --bg-card: #1f1f26;
-  --bg-subtle: #282832;
-  --ink: #f4f4f5;
-  --muted: #a1a1aa;
-  --border-color: #3f3f46;
-  --shadow-color: #000000;
-  --dot-color: rgba(255, 255, 255, 0.08);
+  --bg-page: #16151c;
+  --bg-band: #1e1c16;
+  --bg-card: #21202a;
+  --bg-subtle: #2a2836;
+  --ink: #faf7f0;
+  --muted: #c2bfb8;
+  --border-color: #f5efe4;
+  --shadow-color: #faae2b;
+  --btn-shadow-color: #f5efe4;
+  --dot-color: rgba(250, 174, 43, 0.14);
   --yellow: #faae2b;
-  --mint: #5eead4;
-  --sky: #7dd3fc;
-  --lavender: #c4b5fd;
-  --peach: #fdba74;
-  --rose: #fda4af;
-  --lime: #86efac;
-  --contrib-0: #282832;
-  --contrib-1: #14532d;
-  --contrib-2: #15803d;
-  --contrib-3: #22c55e;
-  --contrib-4: #86efac;
+  --mint: #82e4d8;
+  --sky: #bae6fd;
+  --lavender: #ddd6fe;
+  --peach: #fed7aa;
+  --rose: #fecdd3;
+  --lime: #bbf7d0;
+  --contrib-0: #2e2c3a;
+  --contrib-1: #166534;
+  --contrib-2: #16a34a;
+  --contrib-3: #4ade80;
+  --contrib-4: #bbf7d0;
 }
 
 html {
@@ -120,6 +121,50 @@ body {
 .neo-btn:active {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 #18181b;
+}
+
+[data-theme="dark"] .neo-btn {
+  border-color: #f5efe4;
+  box-shadow: 3px 3px 0 #f5efe4;
+}
+
+[data-theme="dark"] .neo-btn:hover {
+  box-shadow: 5px 5px 0 #f5efe4;
+}
+
+[data-theme="dark"] .neo-btn:active {
+  box-shadow: 1px 1px 0 #f5efe4;
+}
+
+/* Theme-aware hard shadow helpers for stickers & callout banners */
+.neo-sticker {
+  border: 2px solid #18181b;
+  box-shadow: 3px 3px 0 #18181b;
+}
+
+[data-theme="dark"] .neo-sticker {
+  border-color: #f5efe4;
+  box-shadow: 3px 3px 0 #f5efe4;
+}
+
+.neo-sticker-sm {
+  border: 2px solid #18181b;
+  box-shadow: 2px 2px 0 #18181b;
+}
+
+[data-theme="dark"] .neo-sticker-sm {
+  border-color: #f5efe4;
+  box-shadow: 2px 2px 0 #f5efe4;
+}
+
+.neo-banner {
+  border: 2px solid #18181b;
+  box-shadow: 6px 6px 0 #18181b;
+}
+
+[data-theme="dark"] .neo-banner {
+  border-color: #f5efe4;
+  box-shadow: 6px 6px 0 #f5efe4;
 }
 
 .neo-btn-surface {

@@ -41,7 +41,7 @@ export function AppProvider({
       setLangState(savedLang);
       document.documentElement.lang = savedLang;
     }
-    const savedTheme = localStorage.getItem("mosyahi_theme") as Theme | null;
+    const savedTheme = localStorage.getItem("mosyahi_saweria_theme") as Theme | null;
     if (savedTheme === "dark" || savedTheme === "light") {
       setTheme(savedTheme);
       document.documentElement.setAttribute("data-theme", savedTheme);
@@ -111,7 +111,7 @@ export function AppProvider({
   const toggleTheme = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
     setTheme(next);
-    localStorage.setItem("mosyahi_theme", next);
+    localStorage.setItem("mosyahi_saweria_theme", next);
     document.documentElement.setAttribute("data-theme", next);
   };
 

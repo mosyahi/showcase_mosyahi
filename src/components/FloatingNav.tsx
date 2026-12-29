@@ -23,7 +23,7 @@ export function FloatingNav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         {/* Left: Brand */}
         <a href="#top" className="group flex items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-[#18181b] bg-white shadow-[2px_2px_0_#18181b] transition-transform group-hover:-translate-y-0.5">
+          <div className="neo-sticker-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white transition-transform group-hover:-translate-y-0.5">
             <img src="/logo.svg" alt="Mosyahi" className="h-6 w-6" />
           </div>
           <div className="leading-none">

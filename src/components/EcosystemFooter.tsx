@@ -11,7 +11,7 @@ export function EcosystemFooter() {
   return (
     <footer id="about" className="scroll-mt-20 mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 sm:pb-16">
       {/* Playful Saweria Support Callout Banner */}
-      <div className="flex flex-col justify-between gap-5 rounded-2xl border-2 border-[#18181b] bg-[#faae2b] p-6 text-[#18181b] shadow-[6px_6px_0_#18181b] sm:flex-row sm:items-center sm:p-8">
+      <div className="neo-banner flex flex-col justify-between gap-5 rounded-2xl bg-[#faae2b] p-6 text-[#18181b] sm:flex-row sm:items-center sm:p-8">
         <div className="max-w-xl">
           <h2 className="font-display text-2xl font-black leading-tight sm:text-3xl">
             {copy.ctaTitle}

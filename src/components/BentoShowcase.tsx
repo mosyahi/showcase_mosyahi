@@ -8,7 +8,7 @@ import { useApp } from "./AppProvider";
 import { AppMiniPreview } from "./AppMiniPreview";
 
 function ProjectNeoCard({ app, idx }: { app: AppProject; idx: number }) {
-  const { lang, theme, setSelectedApp } = useApp();
+  const { lang, setSelectedApp } = useApp();
   const copy = UI_COPY[lang].catalog;
   const [copied, setCopied] = useState(false);
 
@@ -18,8 +18,6 @@ function ProjectNeoCard({ app, idx }: { app: AppProject; idx: number }) {
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
-
-  const bannerBg = theme === "dark" ? app.darkBg : app.pastelBg;
 
   return (
     <motion.article
@@ -32,12 +30,10 @@ function ProjectNeoCard({ app, idx }: { app: AppProject; idx: number }) {
       className="neo-card neo-interactive flex h-full cursor-pointer flex-col justify-between rounded-2xl p-4"
     >
       <div>
-        {/* Colored Saweria-style header strip */}
+        {/* Colored Saweria-style header strip (always vibrant pastel with crisp ink) */}
         <div
-          style={{ backgroundColor: bannerBg }}
-          className={`mb-3 flex items-center justify-between rounded-xl border-2 border-[#18181b] px-3 py-2 ${
-            theme === "dark" ? "text-white" : "text-[#18181b]"
-          }`}
+          style={{ backgroundColor: app.pastelBg }}
+          className="mb-3 flex items-center justify-between rounded-xl border-2 border-[#18181b] px-3 py-2 text-[#18181b]"
         >
           <span className="font-display text-xs font-extrabold">{app.badge[lang]}</span>
           <span className="rounded-md border border-[#18181b] bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#18181b]">
@@ -121,7 +117,7 @@ export function BentoShowcase() {
     <section id="catalog" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div className="max-w-xl">
-          <span className="inline-block rounded-md border-2 border-[#18181b] bg-[#ddd6fe] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#18181b] shadow-[2px_2px_0_#18181b]">
+          <span className="neo-sticker-sm inline-block rounded-md bg-[#ddd6fe] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#18181b]">
             {copy.badge}
           </span>
           <h2 className="mt-3 font-display text-3xl font-black tracking-tight sm:text-4xl">
@@ -141,7 +137,7 @@ export function BentoShowcase() {
                 onClick={() => setCategory(cat)}
                 className={`rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition ${
                   active
-                    ? "border-[#18181b] bg-[#faae2b] text-[#18181b] shadow-[3px_3px_0_#18181b]"
+                    ? "neo-sticker bg-[#faae2b] text-[#18181b]"
                     : "border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >

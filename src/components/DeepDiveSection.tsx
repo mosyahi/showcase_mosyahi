@@ -8,13 +8,12 @@ import { useApp } from "./AppProvider";
 import { AppMiniPreview } from "./AppMiniPreview";
 
 export function DeepDiveSection() {
-  const { lang, theme } = useApp();
+  const { lang } = useApp();
   const copy = UI_COPY[lang].deepDive;
   const [activeIdx, setActiveIdx] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const selected = APPS[activeIdx];
-  const badgeBg = theme === "dark" ? selected.darkBg : selected.pastelBg;
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(selected.url);
@@ -29,7 +28,7 @@ export function DeepDiveSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <span className="inline-block rounded-md border-2 border-[#18181b] bg-[#82e4d8] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#18181b] shadow-[2px_2px_0_#18181b]">
+          <span className="neo-sticker-sm inline-block rounded-md bg-[#82e4d8] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#18181b]">
             {copy.badge}
           </span>
           <h2 className="mt-3 font-display text-3xl font-black leading-tight tracking-tight sm:text-4xl">
@@ -42,7 +41,6 @@ export function DeepDiveSection() {
         <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
           {APPS.map((app, i) => {
             const active = i === activeIdx;
-            const bg = active ? (theme === "dark" ? app.darkBg : app.pastelBg) : undefined;
             return (
               <button
                 key={app.id}
@@ -51,10 +49,10 @@ export function DeepDiveSection() {
                   setActiveIdx(i);
                   setCopied(false);
                 }}
-                style={active ? { backgroundColor: bg } : undefined}
+                style={active ? { backgroundColor: app.pastelBg } : undefined}
                 className={`shrink-0 rounded-xl border-2 px-3.5 py-2 text-xs font-extrabold transition ${
                   active
-                    ? `border-[#18181b] shadow-[3px_3px_0_#18181b] ${theme === "dark" ? "text-white" : "text-[#18181b]"}`
+                    ? "neo-sticker text-[#18181b]"
                     : "border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
@@ -78,10 +76,8 @@ export function DeepDiveSection() {
             <div className="space-y-4 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  style={{ backgroundColor: badgeBg }}
-                  className={`rounded-lg border-2 border-[#18181b] px-2.5 py-1 text-xs font-extrabold ${
-                    theme === "dark" ? "text-white" : "text-[#18181b]"
-                  }`}
+                  style={{ backgroundColor: selected.pastelBg }}
+                  className="rounded-lg border-2 border-[#18181b] px-2.5 py-1 text-xs font-extrabold text-[#18181b]"
                 >
                   {selected.badge[lang]}
                 </span>

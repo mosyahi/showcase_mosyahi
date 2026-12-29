@@ -9,7 +9,7 @@ import { useApp } from "./AppProvider";
 import { AppMiniPreview } from "./AppMiniPreview";
 
 export function AppDetailModal() {
-  const { lang, theme, selectedApp, setSelectedApp } = useApp();
+  const { lang, selectedApp, setSelectedApp } = useApp();
   const copy = UI_COPY[lang].modal;
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -65,12 +65,8 @@ export function AppDetailModal() {
 
             <div className="flex flex-wrap items-center gap-2 pr-12">
               <span
-                style={{
-                  backgroundColor: theme === "dark" ? selectedApp.darkBg : selectedApp.pastelBg,
-                }}
-                className={`rounded-lg border-2 border-[#18181b] px-2.5 py-0.5 text-xs font-extrabold ${
-                  theme === "dark" ? "text-white" : "text-[#18181b]"
-                }`}
+                style={{ backgroundColor: selectedApp.pastelBg }}
+                className="rounded-lg border-2 border-[#18181b] px-2.5 py-0.5 text-xs font-extrabold text-[#18181b]"
               >
                 {selectedApp.badge[lang]}
               </span>

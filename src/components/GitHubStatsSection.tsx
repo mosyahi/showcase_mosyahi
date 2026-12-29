@@ -55,7 +55,7 @@ export function GitHubStatsSection() {
   return (
     <section id="stats" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <div className="mb-8 max-w-2xl">
-        <span className="inline-block rounded-md border-2 border-[#18181b] bg-[#bae6fd] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#18181b] shadow-[2px_2px_0_#18181b]">
+        <span className="neo-sticker-sm inline-block rounded-md bg-[#bae6fd] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#18181b]">
           {copy.badge}
         </span>
         <h2 className="mt-3 font-display text-3xl font-black tracking-tight sm:text-4xl">
@@ -74,7 +74,7 @@ export function GitHubStatsSection() {
       >
         <div className="mb-4 flex flex-col justify-between gap-3 border-b-2 border-[var(--border-color)] pb-3.5 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-baseline gap-2">
-            <span className="font-display text-2xl font-black text-[#18181b] rounded-lg border-2 border-[#18181b] bg-[#bbf7d0] px-2.5 py-0.5 shadow-[2px_2px_0_#18181b]">
+            <span className="neo-sticker-sm rounded-lg bg-[#bbf7d0] px-2.5 py-0.5 font-display text-2xl font-black text-[#18181b]">
               {github.totalContributions.toLocaleString()}
             </span>
             <span className="font-display text-base font-extrabold sm:text-lg">
@@ -108,7 +108,7 @@ export function GitHubStatsSection() {
                       onClick={() => setHoveredDay(day)}
                       title={`${day.date}: ${day.count} ${copy.contribWord}`}
                       style={{ backgroundColor: LEVEL_COLORS[day.level] }}
-                      className="h-3 w-3 rounded-[3px] border border-[#18181b]/20 transition-transform hover:z-10 hover:scale-125 hover:border-[#18181b] sm:h-3.5 sm:w-3.5"
+                      className="h-3 w-3 rounded-[3px] border border-[var(--border-color)]/25 transition-transform hover:z-10 hover:scale-125 hover:border-[var(--border-color)] sm:h-3.5 sm:w-3.5"
                       aria-label={`${day.date}: ${day.count} ${copy.contribWord}`}
                     />
                   ) : (
@@ -142,7 +142,7 @@ export function GitHubStatsSection() {
               <span
                 key={lvl}
                 style={{ backgroundColor: LEVEL_COLORS[lvl] }}
-                className="h-3 w-3 rounded-[3px] border border-[#18181b]/30"
+                className="h-3 w-3 rounded-[3px] border border-[var(--border-color)]/35"
               />
             ))}
             <span>{copy.contribMore}</span>
@@ -187,7 +187,7 @@ export function GitHubStatsSection() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                     style={{ backgroundColor: fill }}
-                    className="w-full max-w-[46px] rounded-t-lg border-2 border-[#18181b] shadow-[2px_0_0_#18181b]"
+                    className="w-full max-w-[46px] rounded-t-lg border-2 border-[#18181b] shadow-[2px_0_0_var(--shadow-color)]"
                   />
                 </div>
               );
