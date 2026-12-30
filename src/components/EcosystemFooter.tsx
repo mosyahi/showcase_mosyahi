@@ -9,7 +9,7 @@ export function EcosystemFooter() {
   const copy = UI_COPY[lang].footer;
 
   return (
-    <footer id="about" className="scroll-mt-20 mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 sm:pb-16">
+    <footer id="about" className="scroll-mt-20 mx-auto max-w-6xl px-4 pb-12 pt-14 sm:px-6 sm:pb-16 sm:pt-16">
       {/* Playful Saweria Support Callout Banner */}
       <div className="neo-banner flex flex-col justify-between gap-5 rounded-2xl bg-[#faae2b] p-6 text-[#18181b] sm:flex-row sm:items-center sm:p-8">
         <div className="max-w-xl">

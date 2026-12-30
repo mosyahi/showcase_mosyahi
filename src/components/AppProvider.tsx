@@ -1,9 +1,10 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { type AppProject, type Lang } from "@/lib/i18n";
 import { FALLBACK_GITHUB, type GitHubEcosystemData } from "@/lib/github";
+import { FALLBACK_SAWERIA, type SaweriaSummary } from "@/lib/saweria";
 
 type Theme = "dark" | "light";
 
@@ -18,6 +19,8 @@ interface AppContextValue {
   selectedApp: AppProject | null;
   setSelectedApp: (app: AppProject | null) => void;
   github: GitHubEcosystemData;
+  saweria: SaweriaSummary;
+  scrollToSection: (href: string) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -25,15 +28,18 @@ const AppContext = createContext<AppContextValue | null>(null);
 export function AppProvider({
   children,
   initialGithub = FALLBACK_GITHUB,
+  initialSaweria = FALLBACK_SAWERIA,
 }: {
   children: React.ReactNode;
   initialGithub?: GitHubEcosystemData;
+  initialSaweria?: SaweriaSummary;
 }) {
   const [lang, setLangState] = useState<Lang>("id");
   const [theme, setTheme] = useState<Theme>("light");
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedApp, setSelectedApp] = useState<AppProject | null>(null);
   const [github] = useState<GitHubEcosystemData>(initialGithub);
+  const [saweria] = useState<SaweriaSummary>(initialSaweria);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -112,6 +118,28 @@ export function AppProvider({
     document.documentElement.setAttribute("data-theme", next);
   };
 
+  const scrollToSection = useCallback((href: string) => {
+    if (href === "#top") {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { duration: 0.85 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.history.replaceState(null, "", "#top");
+      return;
+    }
+
+    const target = document.querySelector(href);
+    if (!(target instanceof HTMLElement)) return;
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -72, duration: 0.85 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.history.replaceState(null, "", href);
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
@@ -125,6 +153,8 @@ export function AppProvider({
         selectedApp,
         setSelectedApp,
         github,
+        saweria,
+        scrollToSection,
       }}
     >
       {children}

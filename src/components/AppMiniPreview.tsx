@@ -10,7 +10,7 @@ export function AppMiniPreview({
   appId: AppProject["id"];
   tall?: boolean;
 }) {
-  const heightClass = tall ? "h-52 sm:h-56" : "h-40";
+  const heightClass = tall ? "h-56 sm:h-60" : "h-48";
 
   // 1. JaboTransit — Bold Neo-Brutalist Jakarta transit tracks with moving trains
   if (appId === "jabotransit") {
@@ -167,7 +167,7 @@ export function AppMiniPreview({
   if (appId === "mydevice") {
     return (
       <div
-        className={`relative ${heightClass} w-full overflow-hidden rounded-xl border-2 border-[#18181b] bg-[#fff7ed] p-3 flex flex-col justify-between`}
+        className={`relative ${heightClass} w-full overflow-hidden rounded-xl border-2 border-[#18181b] bg-[#fff7ed] p-3 flex flex-col justify-between gap-2`}
       >
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#18181b] bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#18181b]">
@@ -223,7 +223,7 @@ export function AppMiniPreview({
   if (appId === "urusin") {
     return (
       <div
-        className={`relative ${heightClass} w-full overflow-hidden rounded-xl border-2 border-[#18181b] bg-[#fef9c3] p-3 flex flex-col justify-between`}
+        className={`relative ${heightClass} w-full overflow-hidden rounded-xl border-2 border-[#18181b] bg-[#fef9c3] p-3 flex flex-col justify-between gap-2`}
       >
         <div className="flex items-center justify-between">
           <span className="rounded-md border-2 border-[#18181b] bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#18181b]">
@@ -242,7 +242,7 @@ export function AppMiniPreview({
           ].map((row) => (
             <div
               key={row.label}
-              className="flex items-center justify-between rounded-lg border-2 border-[#18181b] bg-white px-2.5 py-1.5 shadow-[2px_2px_0_#18181b]"
+              className="flex items-center justify-between rounded-lg border-2 border-[#18181b] bg-white px-2.5 py-1 shadow-[2px_2px_0_#18181b]"
             >
               <div className="flex min-w-0 items-center gap-2">
                 <motion.span
@@ -276,7 +276,7 @@ export function AppMiniPreview({
   if (appId === "ruangortu") {
     return (
       <div
-        className={`relative ${heightClass} w-full overflow-hidden rounded-xl border-2 border-[#18181b] bg-[#ffe4e6] p-3 flex flex-col justify-between`}
+        className={`relative ${heightClass} w-full overflow-hidden rounded-xl border-2 border-[#18181b] bg-[#ffe4e6] p-3 flex flex-col justify-between gap-2`}
       >
         <div className="flex items-center justify-between">
           <span className="rounded-md border-2 border-[#18181b] bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#18181b]">
@@ -287,12 +287,12 @@ export function AppMiniPreview({
           </span>
         </div>
 
-        <div className="my-auto rounded-lg border-2 border-[#18181b] bg-white p-2.5 shadow-[3px_3px_0_#18181b]">
+        <div className="my-auto rounded-lg border-2 border-[#18181b] bg-white p-2 shadow-[3px_3px_0_#18181b]">
           <div className="flex items-center justify-between text-[11px] font-bold text-[#18181b]">
             <span>Spuit Parasetamol</span>
             <span className="font-mono text-rose-600">4.5 ml</span>
           </div>
-          <div className="mt-2 flex items-center gap-1">
+          <div className="mt-1.5 flex items-center gap-1">
             <div className="h-5 w-1.5 rounded-sm bg-[#18181b]" />
             <div className="h-1.5 w-2.5 bg-[#18181b]" />
             <div className="relative h-6 flex-1 overflow-hidden rounded-md border-2 border-[#18181b] bg-[#fff1f2]">
@@ -309,7 +309,7 @@ export function AppMiniPreview({
             </div>
             <div className="h-2 w-2 rounded-r bg-[#18181b]" />
           </div>
-          <div className="mt-2.5 flex gap-1.5 font-mono text-[9px] font-extrabold text-[#18181b]">
+          <div className="mt-2 flex gap-1.5 font-mono text-[9px] font-extrabold text-[#18181b]">
             <span className="flex-1 rounded border border-[#18181b] bg-[#bbf7d0] py-0.5 text-center">
               Pantau
             </span>
@@ -337,7 +337,7 @@ export function AppMiniPreview({
   // 6. CATSimulasi — Mint exam box with pulsing active question & TWK/TIU/TKP bars
   return (
     <div
-      className={`relative ${heightClass} w-full overflow-hidden rounded-xl border-2 border-[#18181b] bg-[#dcfce7] p-3 flex flex-col justify-between`}
+      className={`relative ${heightClass} w-full overflow-hidden rounded-xl border-2 border-[#18181b] bg-[#dcfce7] p-3 flex flex-col justify-between gap-2`}
     >
       <div className="flex items-center justify-between">
         <span className="rounded-md border-2 border-[#18181b] bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#18181b]">

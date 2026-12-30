@@ -75,7 +75,7 @@ export function GitHubStatsSection() {
         <div className="mb-4 flex flex-col justify-between gap-3 border-b-2 border-[var(--border-color)] pb-3.5 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-baseline gap-2">
             <span className="neo-sticker-sm rounded-lg bg-[#bbf7d0] px-2.5 py-0.5 font-display text-2xl font-black text-[#18181b]">
-              {github.totalContributions.toLocaleString()}
+              {github.totalContributions.toLocaleString("en-US")}
             </span>
             <span className="font-display text-base font-extrabold sm:text-lg">
               {copy.contribTitle}
@@ -97,7 +97,7 @@ export function GitHubStatsSection() {
         <div
           className="overflow-x-auto pb-2"
           role="img"
-          aria-label={`GitHub contribution heatmap for mosyahi: ${github.totalContributions.toLocaleString()} ${copy.contribTitle}`}
+          aria-label={`GitHub contribution heatmap for mosyahi: ${github.totalContributions.toLocaleString("en-US")} ${copy.contribTitle}`}
         >
           <div className="inline-grid grid-flow-col gap-1">
             {weeks.map((week, wIdx) => (
@@ -165,7 +165,7 @@ export function GitHubStatsSection() {
             <div>
               <h3 className="font-display text-base font-extrabold">{copy.downloadsTitle}</h3>
               <p className="font-mono text-xs text-[var(--muted)]">
-                {copy.downloadsSub}: {github.mydeviceTotalDownloads.toLocaleString()}+
+                {copy.downloadsSub}: {github.mydeviceTotalDownloads.toLocaleString("en-US")}+
               </p>
             </div>
             <span className="rounded-md border-2 border-[#18181b] bg-[#bbf7d0] px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#18181b]">

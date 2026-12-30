@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { AppProvider } from "@/components/AppProvider";
 import { fetchGitHubEcosystem } from "@/lib/github";
+import { fetchSaweriaDonations } from "@/lib/saweria";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -250,7 +251,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialGithub = await fetchGitHubEcosystem();
+  const [initialGithub, initialSaweria] = await Promise.all([
+    fetchGitHubEcosystem(),
+    fetchSaweriaDonations(),
+  ]);
 
   return (
     <html
@@ -264,7 +268,12 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
-        <AppProvider initialGithub={initialGithub}>{children}</AppProvider>
+        <AppProvider
+          initialGithub={initialGithub}
+          initialSaweria={initialSaweria}
+        >
+          {children}
+        </AppProvider>
         <Analytics />
       </body>
     </html>

@@ -75,7 +75,7 @@ export function HeroConstellation() {
                   className="neo-sticker rounded-xl bg-[#fef08a] p-3.5 text-[#18181b]"
                 >
                   <div className="flex items-center gap-1 font-display text-2xl font-black leading-none">
-                    <span>{github.totalStars.toLocaleString()}</span>
+                    <span>{github.totalStars.toLocaleString("en-US")}</span>
                     <Star className="h-4 w-4 fill-[#18181b]" />
                   </div>
                   <div className="mt-1.5 text-xs font-bold opacity-85">{copy.statStars}</div>
@@ -86,7 +86,7 @@ export function HeroConstellation() {
                   className="neo-sticker rounded-xl bg-[#fed7aa] p-3.5 text-[#18181b]"
                 >
                   <div className="font-display text-2xl font-black leading-none">
-                    {github.mydeviceTotalDownloads.toLocaleString()}+
+                    {github.mydeviceTotalDownloads.toLocaleString("en-US")}+
                   </div>
                   <div className="mt-1.5 text-xs font-bold opacity-85">{copy.statDownloads}</div>
                 </motion.div>
@@ -96,7 +96,7 @@ export function HeroConstellation() {
                   className="neo-sticker rounded-xl bg-[#fecdd3] p-3.5 text-[#18181b]"
                 >
                   <div className="flex items-center gap-1 font-display text-2xl font-black leading-none">
-                    <span>{github.totalContributions.toLocaleString()}</span>
+                    <span>{github.totalContributions.toLocaleString("en-US")}</span>
                     <GitCommitHorizontal className="h-4 w-4" />
                   </div>
                   <div className="mt-1.5 text-xs font-bold opacity-85">{copy.statContrib}</div>
